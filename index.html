@@ -1,1072 +1,863 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>应宇 - 全栈开发者</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>应宇 · AI 工程师作品集</title>
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+      :root {
+        --navy: #1B2E4B;
+        --navy-deep: #122139;
+        --ink: #1c2735;
+        --muted: #5b6b7f;
+        --bg: #f2f5f9;
+        --surface: #ffffff;
+        --surface-2: #eaf0f7;
+        --line: #d9e1ec;
+        --accent: #2f5d9e;
+        --accent-soft: #dce8f6;
+        --hero-ink: #ffffff;
+        --hero-sub: #b9cbe4;
+        --chip-bg: #e8eef6;
+        --shadow: 0 10px 30px rgba(27, 46, 75, .08);
+        --shadow-lift: 0 22px 44px rgba(27, 46, 75, .16);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --navy: #8fb2dd;
+          --navy-deep: #0b1524;
+          --ink: #e6edf6;
+          --muted: #9db0c6;
+          --bg: #0c1521;
+          --surface: #142335;
+          --surface-2: #182a42;
+          --line: #24384f;
+          --accent: #7fa8dd;
+          --accent-soft: #1d3355;
+          --hero-ink: #ffffff;
+          --hero-sub: #b9cbe4;
+          --chip-bg: #1c2f49;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+          --shadow-lift: 0 22px 44px rgba(0, 0, 0, .5);
         }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0a0e0f;
-            color: #e0e0e0;
-            scroll-behavior: smooth;
-            overflow-x: hidden;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .en { font-family: "Archivo", "Noto Sans SC", sans-serif; }
+
+      /* ---------- 顶部导航 ---------- */
+      header.nav {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        backdrop-filter: blur(14px) saturate(1.4);
+        -webkit-backdrop-filter: blur(14px) saturate(1.4);
+        border-bottom: 1px solid var(--line);
+        transition: box-shadow .3s ease;
+      }
+      header.nav.scrolled { box-shadow: 0 8px 28px rgba(18, 33, 57, .14); }
+      .nav-inner {
+        max-width: 1120px; margin: 0 auto; padding: 0 20px;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        min-height: 58px;
+      }
+      .brand { font-weight: 900; font-size: 1.05rem; letter-spacing: .02em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+      .brand span { color: var(--accent); font-weight: 500; font-size: .82rem; margin-left: 8px; letter-spacing: .06em; }
+      nav.links { display: flex; gap: 4px; flex-wrap: wrap; }
+      nav.links a {
+        color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500;
+        padding: 8px 12px; border-radius: 8px; min-height: 36px; display: inline-flex; align-items: center;
+        transition: color .25s ease, background .25s ease;
+      }
+      nav.links a:hover { color: var(--accent); background: var(--surface-2); }
+      nav.links a.active { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+      @media (max-width: 720px) {
+        nav.links { display: none; }
+        .brand span { display: none; }
+      }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      section { padding: 84px 0 12px; scroll-margin-top: 70px; }
+
+      .sec-head { margin-bottom: 34px; }
+      .sec-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.15rem); font-weight: 900; margin: 0 0 6px; letter-spacing: .01em; }
+      .sec-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+      .sec-head .rule { width: 44px; height: 4px; border-radius: 2px; background: var(--accent); margin-bottom: 16px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative; overflow: hidden;
+        background: linear-gradient(155deg, #1e3355 0%, #16263e 52%, #0c1930 100%);
+        color: var(--hero-ink);
+        padding: 84px 0 0;
+      }
+      /* 工程网格纹理（装饰）：缓慢流动 */
+      .hero::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+        background-size: 54px 54px;
+        -webkit-mask-image: radial-gradient(ellipse 95% 85% at 28% 18%, #000 25%, transparent 78%);
+        mask-image: radial-gradient(ellipse 95% 85% at 28% 18%, #000 25%, transparent 78%);
+        animation: gridMove 16s linear infinite;
+      }
+      @keyframes gridMove {
+        from { background-position: 0 0, 0 0; }
+        to { background-position: 54px 54px, 54px 54px; }
+      }
+      /* 同心环装饰：缓慢旋转（边框明暗不对称，转动肉眼可见） */
+      .hero::after {
+        content: ""; position: absolute; pointer-events: none;
+        width: 560px; height: 560px; border-radius: 50%;
+        border: 1px solid rgba(157,192,238,.28);
+        border-top-color: rgba(190,214,248,.85);
+        border-right-color: rgba(157,192,238,.55);
+        right: -190px; top: -210px;
+        box-shadow: 0 0 0 64px rgba(157,192,238,.05), 0 0 0 138px rgba(157,192,238,.032), 0 0 0 224px rgba(157,192,238,.018);
+        animation: ringSpin 70s linear infinite;
+      }
+      @keyframes ringSpin { to { transform: rotate(360deg); } }
+      /* 动态光晕：三团蓝光缓慢漂移，打开页面静止也能看到在动 */
+      .glows { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+      .glow { position: absolute; border-radius: 50%; filter: blur(70px); will-change: transform; }
+      .glow.g1 {
+        width: 540px; height: 540px; left: -130px; top: -170px;
+        background: radial-gradient(circle, rgba(64,120,205,.55), transparent 65%);
+        animation: drift1 18s ease-in-out infinite alternate;
+      }
+      .glow.g2 {
+        width: 470px; height: 470px; right: -110px; bottom: -190px;
+        background: radial-gradient(circle, rgba(43,94,168,.6), transparent 65%);
+        animation: drift2 23s ease-in-out infinite alternate;
+      }
+      .glow.g3 {
+        width: 310px; height: 310px; left: 46%; top: 26%;
+        background: radial-gradient(circle, rgba(126,166,221,.34), transparent 65%);
+        animation: drift3 15s ease-in-out infinite alternate;
+      }
+      @keyframes drift1 { from { transform: translate(0, 0) scale(1); } to { transform: translate(100px, 64px) scale(1.16); } }
+      @keyframes drift2 { from { transform: translate(0, 0) scale(1.12); } to { transform: translate(-88px, -72px) scale(.94); } }
+      @keyframes drift3 { from { transform: translate(-34px, 12px); } to { transform: translate(56px, -44px); } }
+      .hero .wrap { position: relative; z-index: 1; }
+      .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 48px; align-items: center; }
+      @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
+      .hero .status {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid rgba(255,255,255,.28); border-radius: 999px;
+        padding: 5px 14px; font-size: .82rem; color: var(--hero-sub); margin-bottom: 28px;
+        background: rgba(255,255,255,.05);
+      }
+      .hero .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5fd08a; box-shadow: 0 0 0 0 rgba(95,208,138,.5); }
+      .js .hero .status::before { animation: pulse 2.4s ease-out infinite; }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(95,208,138,.45); }
+        70% { box-shadow: 0 0 0 8px rgba(95,208,138,0); }
+        100% { box-shadow: 0 0 0 0 rgba(95,208,138,0); }
+      }
+      .hero h1 { font-size: clamp(3.4rem, 9vw, 5.6rem); font-weight: 900; margin: 0; line-height: 1.08; letter-spacing: .03em; }
+      .hero h1 .ghost {
+        display: block; font-family: "Archivo", sans-serif; font-weight: 800;
+        font-size: clamp(1rem, 2.4vw, 1.3rem); letter-spacing: .42em; color: #7ea6dd;
+        margin-bottom: 14px;
+      }
+      .hero .title { font-size: clamp(1.05rem, 2.6vw, 1.35rem); font-weight: 500; color: var(--hero-sub); margin: 16px 0 0; letter-spacing: .05em; }
+      .hero .claim {
+        font-size: clamp(1.18rem, 3vw, 1.55rem); font-weight: 700; line-height: 1.55;
+        margin: 28px 0 0; max-width: 720px;
+      }
+      .hero .claim .flow { color: #9dc0ee; white-space: nowrap; }
+      /* 主张句逐词循环亮起，箭头带流动感 */
+      .hero .claim .flow .w { animation: flowGlow 3.9s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 1.3s); }
+      .hero .claim .flow .arr {
+        display: inline-block; margin: 0 .16em; color: #5f83b8;
+        animation: arrFlow 3.9s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 1.3s + .65s);
+      }
+      @keyframes flowGlow {
+        0%, 100% { color: #9dc0ee; text-shadow: none; }
+        12%, 30% { color: #ffffff; text-shadow: 0 0 20px rgba(157,192,238,.9), 0 0 42px rgba(120,165,225,.5); }
+        48% { color: #9dc0ee; text-shadow: none; }
+      }
+      @keyframes arrFlow {
+        0%, 100% { transform: translateX(0); opacity: .5; }
+        50% { transform: translateX(5px); opacity: 1; }
+      }
+      .hero .sub { color: var(--hero-sub); max-width: 620px; margin: 14px 0 0; font-size: .98rem; }
+      .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 46px; padding: 10px 22px; border-radius: 10px;
+        font-size: .95rem; font-weight: 700; text-decoration: none;
+        position: relative; overflow: hidden;
+        transition: transform .25s ease, background .25s ease, border-color .25s ease;
+      }
+      /* 按钮 hover 光泽扫过 */
+      .btn::after {
+        content: ""; position: absolute; top: 0; bottom: 0; left: -90%; width: 45%;
+        background: linear-gradient(105deg, transparent, rgba(255,255,255,.55), transparent);
+        transform: skewX(-20deg); transition: left .65s ease; pointer-events: none;
+      }
+      .btn:hover::after { left: 140%; }
+      .btn-primary::after { background: linear-gradient(105deg, transparent, rgba(47,93,158,.3), transparent); }
+      .btn svg { width: 18px; height: 18px; flex: none; }
+      .btn-primary { background: #ffffff; color: #1B2E4B; }
+      .btn-primary:hover { background: #dce8f6; transform: translateY(-2px); }
+      .btn-ghost { border: 1px solid rgba(255,255,255,.4); color: #ffffff; }
+      .btn-ghost:hover { border-color: #ffffff; background: rgba(255,255,255,.08); transform: translateY(-2px); }
+
+      /* Hero 右侧：需求 → 功能 → 上线 流程面板 */
+      .flow-panel {
+        background: rgba(255,255,255,.055);
+        border: 1px solid rgba(255,255,255,.16);
+        border-radius: 18px; padding: 28px 26px;
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      }
+      .flow-panel .fp-title { font-size: .82rem; letter-spacing: .22em; color: #8fb0dd; font-weight: 700; margin: 0 0 20px; font-family: "Archivo", "Noto Sans SC", sans-serif; }
+      .flow-step { display: flex; gap: 16px; position: relative; padding-bottom: 24px; }
+      .flow-step:last-child { padding-bottom: 2px; }
+      .flow-step::before {
+        content: ""; position: absolute; left: 19px; top: 44px; bottom: 2px;
+        width: 2px; background: linear-gradient(rgba(157,192,238,.55), rgba(157,192,238,.12));
+      }
+      .flow-step:last-child::before { display: none; }
+      .flow-step .dot {
+        flex: none; width: 40px; height: 40px; border-radius: 12px;
+        background: #2c4a78; border: 1px solid rgba(157,192,238,.4);
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Archivo", sans-serif; font-weight: 700; font-size: .85rem; color: #cfe1f8;
+      }
+      .flow-step h3 { margin: 2px 0 2px; font-size: 1.05rem; font-weight: 900; }
+      .flow-step p { margin: 0; font-size: .88rem; color: var(--hero-sub); line-height: 1.6; }
+
+      /* Hero 底部数据条 */
+      .hero-stats {
+        position: relative; z-index: 1;
+        margin-top: 64px;
+        border-top: 1px solid rgba(255,255,255,.14);
+        background: rgba(10, 22, 40, .35);
+      }
+      .hero-stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+      @media (max-width: 720px) { .hero-stats .wrap { grid-template-columns: 1fr 1fr; } }
+      .hstat { padding: 24px 22px 28px; }
+      .hstat + .hstat { border-left: 1px solid rgba(255,255,255,.1); }
+      @media (max-width: 720px) {
+        .hstat:nth-child(3) { border-left: none; }
+        .hstat:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.1); }
+      }
+      .hstat .num {
+        font-family: "Archivo", "Noto Sans SC", sans-serif;
+        font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.1; color: #fff;
+        animation: numGlow 3.2s ease-in-out infinite;
+      }
+      @keyframes numGlow {
+        0%, 100% { text-shadow: 0 0 0 rgba(157,192,238,0); }
+        50% { text-shadow: 0 0 24px rgba(157,192,238,.5); }
+      }
+      .hstat .num .unit { font-size: .55em; font-weight: 700; color: #9dc0ee; margin-left: 2px; }
+      .hstat .lbl { font-size: .85rem; color: var(--hero-sub); margin-top: 4px; }
+
+      /* ---------- 关键词跑马灯 ---------- */
+      .marquee {
+        background: #101f36; overflow: hidden; padding: 15px 0;
+        border-top: 1px solid rgba(157,192,238,.18); border-bottom: 1px solid rgba(157,192,238,.18);
+      }
+      .mq-track { display: flex; width: max-content; animation: mqMove 30s linear infinite; }
+      .marquee:hover .mq-track { animation-play-state: paused; }
+      .mq-group { display: flex; }
+      .mq-group span {
+        position: relative; white-space: nowrap; padding: 0 30px;
+        font-size: .92rem; font-weight: 700; letter-spacing: .16em; color: #a9c3e6;
+      }
+      .mq-group span::after {
+        content: "·"; position: absolute; right: -5px; top: 0; color: #f0b64a; font-weight: 900;
+      }
+      @keyframes mqMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+      /* Hero 入场动画：仅当 JS 可用（html.js）时启用，内容默认可见 */
+      .js .h-anim { animation: heroUp 1.05s cubic-bezier(.22,.8,.32,1) both; animation-delay: var(--d, 0s); }
+      @keyframes heroUp {
+        from { opacity: 0; transform: translateY(48px); filter: blur(10px); }
+        to { opacity: 1; transform: translateY(0); filter: blur(0); }
+      }
+
+      /* 滚动渐入：.pre 由 JS 仅对视口外元素添加，JS 失败时永不隐藏 */
+      .reveal.pre { opacity: 0; transform: translateY(44px); }
+      .reveal.pre.inview {
+        opacity: 1; transform: translateY(0);
+        transition: opacity .85s ease, transform .85s cubic-bezier(.22,.8,.32,1);
+        transition-delay: var(--d, 0s);
+      }
+
+      /* ---------- 核心优势 ---------- */
+      .strengths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      @media (max-width: 860px) { .strengths { grid-template-columns: 1fr; } }
+      .strength {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 30px 26px; box-shadow: var(--shadow);
+      }
+      .strength .no {
+        font-family: "Archivo", sans-serif; font-size: 2.6rem; font-weight: 800;
+        color: var(--accent-soft); line-height: 1; display: block; margin-bottom: 16px;
+      }
+      @media (prefers-color-scheme: dark) { .strength .no { color: #33507c; } }
+      .strength h3 { margin: 0 0 8px; font-size: 1.14rem; font-weight: 900; }
+      .strength p { margin: 0; color: var(--muted); font-size: .93rem; }
+      .strength.lead { background: linear-gradient(150deg, #22385c, #1B2E4B); border-color: transparent; color: #fff; }
+      .strength.lead .no { color: rgba(255,255,255,.35); }
+      .strength.lead p { color: #c3d3e9; }
+      @media (prefers-color-scheme: dark) {
+        .strength.lead { background: linear-gradient(150deg, #24406c, #1d3355); }
+      }
+
+      /* ---------- 在职成果：卡片网格 ---------- */
+      .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 820px) { .work-grid { grid-template-columns: 1fr; } }
+      .work {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 30px 28px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+      }
+      .work .bignum {
+        position: absolute; right: 14px; top: 2px;
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 4.6rem; line-height: 1;
+        color: var(--accent-soft); opacity: .55; pointer-events: none; user-select: none;
+      }
+      @media (prefers-color-scheme: dark) { .work .bignum { color: #223c61; } }
+      .work .idx { font-family: "Archivo", sans-serif; font-weight: 700; color: var(--accent); font-size: .82rem; letter-spacing: .14em; }
+      .work h3 { margin: 8px 0 10px; font-size: 1.22rem; font-weight: 900; line-height: 1.45; padding-right: 56px; }
+      .work p { margin: 0; color: var(--muted); font-size: .95rem; }
+      .work .tags { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .tag {
+        font-size: .78rem; font-weight: 500; color: var(--accent);
+        background: var(--chip-bg); border-radius: 999px; padding: 3px 12px;
+      }
+      .work .stat { font-weight: 700; color: var(--ink); }
+
+      /* 卡片悬浮（仅支持 hover 的设备）：浮起加大 + 边框亮起 + 光泽扫过 */
+      @media (hover: hover) {
+        .strength, .work, .early-card, .edu-card { transition: transform .35s cubic-bezier(.22,.8,.32,1), box-shadow .35s ease, border-color .35s ease; }
+        .strength:hover, .work:hover, .early-card:hover, .edu-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lift); border-color: var(--accent); }
+        .strength, .early-card, .edu-card { overflow: hidden; position: relative; }
+        .work::after, .strength::after, .early-card::after, .edu-card::after {
+          content: ""; position: absolute; top: 0; bottom: 0; left: -85%; width: 45%;
+          background: linear-gradient(105deg, transparent, rgba(110,155,215,.16), transparent);
+          transform: skewX(-18deg); transition: left .8s ease; pointer-events: none;
         }
-        
-        .animated-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: radial-gradient(circle at 20% 50%, rgba(0, 163, 255, 0.05) 0%, transparent 70%);
-        }
-        
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #00d4ff, #00a3ff);
-            z-index: 9999;
-            transition: width 0.1s ease;
-            box-shadow: 0 2px 10px rgba(0, 212, 255, 0.5);
-        }
-        
-        .nav-link {
-            position: relative;
-            transition: all 0.3s ease;
-            color: #e0e0e0;
-            padding: 8px 0;
-        }
-        
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: 0;
-            left: 0;
-            background: linear-gradient(90deg, #00d4ff, #00a3ff);
-            transition: width 0.3s ease;
-        }
-        
-        .nav-link:hover {
-            color: #00d4ff;
-        }
-        
-        .nav-link:hover::after {
-            width: 100%;
-        }
-        
-        .section {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 120px 0;
-            transition: opacity 0.5s ease;
-        }
-        
-        .card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            backdrop-filter: blur(10px);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        
-        .card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(0, 212, 255, 0.3);
-            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
-        }
-        
-        .award-tag {
-            display: inline-block;
-            padding: 4px 12px;
-            margin-right: 8px;
-            margin-bottom: 8px;
-            background: linear-gradient(135deg, #00d4ff, #00a3ff);
-            border-radius: 20px;
-            font-size: 12px;
-            color: white;
-            transition: all 0.3s ease;
-        }
-        
-        .award-tag:hover {
-            transform: translateY(-2px) scale(1.05);
-            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.4);
-        }
-        
-        .skill-badge {
-            display: inline-block;
-            padding: 6px 16px;
-            margin-right: 10px;
-            margin-bottom: 10px;
-            background: rgba(0, 212, 255, 0.15);
-            border-radius: 20px;
-            font-size: 14px;
-            color: #e0e0e0;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(0, 212, 255, 0.2);
-        }
-        
-        .skill-badge:hover {
-            background: linear-gradient(135deg, #00d4ff, #00a3ff);
-            color: white;
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 6px 16px rgba(0, 212, 255, 0.3);
-            border-color: #00d4ff;
-        }
-        
-        .gradient-text {
-            background: linear-gradient(135deg, #00d4ff, #00a3ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .fade-in {
-            animation: fadeInUp 1s ease-out;
-        }
-        
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .cursor-follower {
-            position: fixed;
-            width: 20px;
-            height: 20px;
-            background: radial-gradient(circle, rgba(0, 212, 255, 0.4), transparent);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9998;
-            transition: transform 0.1s ease;
-        }
-        
-        .scroll-indicator {
-            position: fixed;
-            right: 30px;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 999;
-        }
-        
-        .scroll-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(0, 212, 255, 0.3);
-            margin: 15px 0;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        
-        .scroll-dot::before {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #00d4ff, #00a3ff);
-            transform: scale(0);
-            transition: transform 0.3s ease;
-        }
-        
-        .scroll-dot.active::before {
-            transform: scale(1);
-        }
-        
-        .scroll-dot:hover {
-            transform: scale(1.3);
-        }
-        
-        .text-hover {
-            transition: color 0.3s ease;
-        }
-        
-        .text-hover:hover {
-            color: #00d4ff;
-        }
-        
-        h1, h2, h3, h4 {
-            color: #ffffff;
-            transition: color 0.3s ease;
-        }
-        
-        h2:hover {
-            color: #00d4ff;
-        }
-        
-        .glass-effect {
-            background: rgba(10, 10, 20, 0.8);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .project-number {
-            font-size: 48px;
-            font-weight: 700;
-            color: rgba(0, 212, 255, 0.15);
-            margin-bottom: 8px;
-        }
-        
-        .featured-label {
-            font-size: 12px;
-            color: #00d4ff;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 4px;
-        }
-        
-        .hero-section {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .hero-content {
-            text-align: center;
-            z-index: 10;
-        }
-        
-        .hero-title {
-            font-size: 4rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #00d4ff, #00a3ff, #ffffff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradientShift 3s ease infinite;
-            background-size: 200% 200%;
-        }
-        
-        @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-        
-        .typewriter {
-            display: inline-block;
-            overflow: hidden;
-            border-right: 3px solid #00d4ff;
-            white-space: nowrap;
-            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
-        }
-        
-        @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
-        }
-        
-        @keyframes blink-caret {
-            from, to { border-color: transparent }
-            50% { border-color: #00d4ff }
-        }
-        
-        .particle {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(0, 212, 255, 0.3);
-            pointer-events: none;
-            animation: float 15s infinite;
-            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
-        }
-        
-        .particle.glow {
-            background: radial-gradient(circle, rgba(0, 212, 255, 0.8), transparent);
-            box-shadow: 0 0 20px rgba(0, 212, 255, 0.6), 0 0 40px rgba(0, 212, 255, 0.3);
-        }
-        
-        .particle.star {
-            background: #ffffff;
-            box-shadow: 0 0 8px #ffffff, 0 0 16px rgba(0, 212, 255, 0.5);
-        }
-        
-        .particle.pulse {
-            animation: pulse 2s ease-in-out infinite;
-        }
-        
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-                opacity: 0.6;
-            }
-            50% {
-                transform: scale(1.5);
-                opacity: 1;
-            }
-        }
-        
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0) translateX(0);
-                opacity: 0;
-            }
-            10% {
-                opacity: 1;
-            }
-            90% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100vh) translateX(100px);
-                opacity: 0;
-            }
-        }
-        
-        .service-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            backdrop-filter: blur(10px);
-            padding: 2rem;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            text-align: center;
-        }
-        
-        .service-card:hover {
-            transform: translateY(-12px) scale(1.02);
-            border-color: rgba(0, 212, 255, 0.5);
-            box-shadow: 0 25px 50px rgba(0, 212, 255, 0.3);
-        }
-        
-        .service-icon {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #00d4ff, #00a3ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            transition: all 0.3s ease;
-        }
-        
-        .service-card:hover .service-icon {
-            transform: scale(1.1) rotate(5deg);
-        }
-        
-        .counter {
-            font-size: 3rem;
-            font-weight: 700;
-            color: #00d4ff;
-        }
-        
-        .glow-effect {
-            position: relative;
-        }
-        
-        .glow-effect::before {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            background: linear-gradient(45deg, #00d4ff, #00a3ff, #00d4ff);
-            border-radius: inherit;
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            filter: blur(10px);
-        }
-        
-        .glow-effect:hover::before {
-            opacity: 1;
-        }
-        
-        .floating {
-            animation: floating 3s ease-in-out infinite;
-        }
-        
-        @keyframes floating {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-        
-        @media (max-width: 768px) {
-            .hero-title {
-                font-size: 2.5rem;
-            }
-            
-            .typewriter {
-                font-size: 1.2rem;
-            }
-            
-            .hero-content p {
-                font-size: 1rem;
-            }
-            
-            .glow-effect, .px-8 {
-                padding: 0.75rem 1.5rem;
-                font-size: 0.9rem;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .hero-title {
-                font-size: 2rem;
-            }
-            
-            .typewriter {
-                font-size: 1rem;
-            }
-            
-            .hero-content p {
-                font-size: 0.9rem;
-            }
-            
-            .glow-effect, .px-8 {
-                padding: 0.5rem 1rem;
-                font-size: 0.85rem;
-            }
-        }
+        .work:hover::after, .strength:hover::after, .early-card:hover::after, .edu-card:hover::after { left: 140%; }
+      }
+
+      /* ---------- SiteAtlas：全宽深色专区 ---------- */
+      .atlas-band {
+        margin-top: 84px;
+        background: linear-gradient(160deg, #1d3253 0%, #13253f 55%, #0c1a2e 100%);
+        color: #e8eff9; padding: 72px 0 76px; position: relative; overflow: hidden;
+      }
+      .atlas-band::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+        background-size: 54px 54px;
+        -webkit-mask-image: radial-gradient(ellipse 80% 90% at 85% 0%, #000 20%, transparent 70%);
+        mask-image: radial-gradient(ellipse 80% 90% at 85% 0%, #000 20%, transparent 70%);
+      }
+      .atlas-band .wrap { position: relative; z-index: 1; }
+      .atlas-band .sec-head h2 { color: #fff; }
+      .atlas-band .sec-head p { color: #9db4d2; }
+      .atlas-band .sec-head .rule { background: #f0b64a; }
+      .badge {
+        display: inline-block; background: #f0b64a; color: #3a2a05;
+        font-size: .78rem; font-weight: 900; letter-spacing: .08em;
+        border-radius: 6px; padding: 4px 12px; margin-bottom: 18px;
+        animation: badgePulse 2.8s ease-out infinite;
+      }
+      @keyframes badgePulse {
+        0% { box-shadow: 0 0 0 0 rgba(240,182,74,.45); }
+        70% { box-shadow: 0 0 0 9px rgba(240,182,74,0); }
+        100% { box-shadow: 0 0 0 0 rgba(240,182,74,0); }
+      }
+      .atlas-head h3 { margin: 0; font-size: clamp(1.8rem, 4.4vw, 2.6rem); font-weight: 900; color: #fff; line-height: 1.3; }
+      .atlas-head h3 .en { font-weight: 600; letter-spacing: .02em; font-size: .62em; color: #9dc0ee; display: inline-block; margin-left: 6px; }
+      .atlas-head p { margin: 14px 0 0; color: #c3d3e9; max-width: 760px; font-size: 1rem; }
+      .atlas-points { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 38px 0 0; padding: 0; list-style: none; }
+      @media (max-width: 720px) { .atlas-points { grid-template-columns: 1fr; } }
+      .atlas-points li {
+        background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+        border-radius: 14px; padding: 20px 22px; font-size: .95rem; line-height: 1.65;
+      }
+      @media (hover: hover) {
+        .atlas-points li { transition: transform .35s cubic-bezier(.22,.8,.32,1), background .35s ease, border-color .35s ease; }
+        .atlas-points li:hover { transform: translateY(-4px); background: rgba(255,255,255,.09); border-color: rgba(157,192,238,.45); }
+      }
+      .atlas-points b { font-weight: 900; color: #fff; display: block; font-size: 1rem; margin-bottom: 2px; }
+      .atlas-points span { color: #a9bed9; }
+
+      /* ---------- 早期项目 ---------- */
+      .early { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; }
+      @media (max-width: 720px) { .early { grid-template-columns: 1fr; } }
+      .early-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 28px 26px; box-shadow: var(--shadow);
+      }
+      .early-card h3 { margin: 0 0 8px; font-size: 1.1rem; font-weight: 900; }
+      .early-card p { margin: 0; color: var(--muted); font-size: .93rem; }
+      .early-card .stat { font-weight: 700; color: var(--ink); }
+      .early-card.plain { display: flex; flex-direction: column; justify-content: center; background: var(--surface-2); box-shadow: none; }
+
+      /* ---------- 技能：标签云 ---------- */
+      .skill-groups { display: flex; flex-direction: column; gap: 30px; }
+      .skill-group h3 { margin: 0 0 14px; font-size: 1.02rem; font-weight: 900; color: var(--accent); display: flex; align-items: center; gap: 12px; }
+      .skill-group h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+      .pill {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+        padding: 8px 18px; font-size: .92rem; font-weight: 500; box-shadow: 0 2px 8px rgba(27,46,75,.05);
+      }
+      .pill.core {
+        background: var(--navy); border-color: var(--navy); color: #fff;
+        font-size: 1rem; font-weight: 700; padding: 10px 22px;
+      }
+      @media (prefers-color-scheme: dark) { .pill.core { background: #24406c; border-color: #2c4a78; } }
+      @media (hover: hover) {
+        .pill { transition: transform .25s ease, border-color .25s ease, color .25s ease; }
+        .pill:hover { transform: translateY(-3px); border-color: var(--accent); color: var(--accent); }
+        .pill.core:hover { color: #fff; border-color: transparent; }
+      }
+
+      /* ---------- 教育 ---------- */
+      .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 720px) { .edu { grid-template-columns: 1fr; } }
+      .edu-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; box-shadow: var(--shadow); }
+      .edu-card h3 { margin: 0 0 6px; font-size: 1.08rem; font-weight: 900; }
+      .edu-card p { margin: 0; color: var(--muted); font-size: .93rem; }
+      .edu-card ul { margin: 6px 0 0; padding: 0; list-style: none; }
+      .edu-card li { font-size: .93rem; padding: 6px 0; }
+      .edu-card li + li { border-top: 1px dashed var(--line); }
+      .edu-card .reg { color: var(--muted); font-size: .85rem; font-family: "Archivo", sans-serif; }
+
+      /* ---------- 页脚 ---------- */
+      footer {
+        margin-top: 88px; background: var(--navy-deep); color: #dbe6f4;
+        padding: 56px 0 calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      @media (prefers-color-scheme: light) { footer { background: #1B2E4B; } }
+      footer .f-name { font-size: 1.3rem; font-weight: 900; color: #fff; margin: 0 0 6px; }
+      footer p { margin: 0; color: #a9bed9; font-size: .93rem; }
+      footer .f-links { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 30px; }
+      footer .f-links a {
+        color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.35);
+        border-radius: 10px; padding: 9px 18px; font-size: .9rem; font-weight: 500;
+        min-height: 42px; display: inline-flex; align-items: center; gap: 8px;
+        transition: background .25s ease, transform .25s ease;
+      }
+      footer .f-links a:hover { background: rgba(255,255,255,.1); transform: translateY(-2px); }
+      footer .copy { border-top: 1px solid rgba(255,255,255,.16); padding-top: 20px; font-size: .82rem; color: #8499b5; }
+
+      /* 减少动态偏好：关掉全部动效，内容照常显示 */
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .js .h-anim, .js .hero .status::before { animation: none; }
+        .reveal.pre { opacity: 1; transform: none; }
+        .glow, .mq-track, .hero::before, .hero::after,
+        .hero .claim .flow .w, .hero .claim .flow .arr,
+        .hstat .num, .badge { animation: none !important; }
+        *, *::before, *::after { transition: none !important; }
+      }
     </style>
-</head>
-<body class="text-gray-200">
-    <div class="animated-bg"></div>
-    
-    <div class="scroll-progress" id="scrollProgress"></div>
-    
-    <div class="cursor-follower" id="cursorFollower"></div>
-    
-    <div class="scroll-indicator">
-        <div class="scroll-dot" data-section="home"></div>
-        <div class="scroll-dot" data-section="projects"></div>
-        <div class="scroll-dot" data-section="copyrights"></div>
-        <div class="scroll-dot" data-section="skills"></div>
-        <div class="scroll-dot" data-section="services"></div>
-    </div>
-    
-    <div id="particles-container"></div>
-    
-    <header class="fixed top-0 left-0 right-0 z-50 glass-effect">
-        <div class="container mx-auto px-4 py-4">
-            <div class="flex justify-between items-center">
-                <a href="index.html" class="text-2xl font-bold tracking-wider">
-                    个人主页
-                </a>
-                
-                <nav class="hidden md:flex space-x-8">
-                    <a href="#home" class="nav-link font-medium">首页</a>
-                    <a href="#projects" class="nav-link font-medium">作品集</a>
-                    <a href="#copyrights" class="nav-link font-medium">软件著作权</a>
-                    <a href="#skills" class="nav-link font-medium">技能树</a>
-                    <a href="#services" class="nav-link font-medium">我的服务</a>
-                </nav>
-                
-                <button class="md:hidden text-white focus:outline-none" id="menu-toggle">
-                    <span class="fa fa-bars text-2xl"></span>
-                </button>
-            </div>
-            
-            <div class="md:hidden hidden mt-4 pb-3" id="mobile-menu">
-                <nav class="flex flex-col space-y-3">
-                    <a href="#home" class="font-medium px-2 py-1 text-white">首页</a>
-                    <a href="#projects" class="font-medium px-2 py-1 text-white">作品集</a>
-                    <a href="#copyrights" class="font-medium px-2 py-1 text-white">软件著作权</a>
-                    <a href="#skills" class="font-medium px-2 py-1 text-white">技能树</a>
-                    <a href="#services" class="font-medium px-2 py-1 text-white">我的服务</a>
-                </nav>
-            </div>
-        </div>
+  </head>
+  <body>
+    <header class="nav" id="topnav">
+      <div class="nav-inner">
+        <a class="brand" href="#top">应宇<span>AI ENGINEER · FDE</span></a>
+        <nav class="links" aria-label="页面导航">
+          <a href="#strengths" data-spy="strengths">核心优势</a>
+          <a href="#work" data-spy="work">在职成果</a>
+          <a href="#siteatlas" data-spy="siteatlas">SiteAtlas</a>
+          <a href="#early" data-spy="early">早期项目</a>
+          <a href="#skills" data-spy="skills">专业技能</a>
+          <a href="#edu" data-spy="edu">教育背景</a>
+        </nav>
+      </div>
     </header>
 
-    <section id="home" class="hero-section">
-        <div class="hero-content">
-            <h1 class="hero-title">你好，我是应宇</h1>
-            <p class="text-2xl text-gray-300 mb-8">
-                <span class="typewriter">全栈开发者 | AI应用工程师</span>
-            </p>
-            <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto">
-                专注于构建高性能、可扩展的Web应用，将创新技术与实际需求完美结合
-            </p>
-            <div class="flex justify-center gap-4 flex-wrap">
-                <a href="#about" class="glow-effect px-8 py-4 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full text-white font-semibold hover:shadow-lg transition-all duration-300">
-                    我的介绍
+    <main id="top">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="glows" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span></div>
+        <div class="wrap">
+          <div class="hero-grid">
+            <div>
+              <span class="status h-anim" style="--d:.05s">苏州空谷网络科技有限公司 · AI 工程师 · 2026.03 至今</span>
+              <h1 class="h-anim" style="--d:.15s"><span class="ghost en">YING&nbsp;YU</span>应宇</h1>
+              <p class="title h-anim" style="--d:.25s">AI 工程师 · FDE（Forward Deployed Engineer）</p>
+              <p class="claim h-anim" style="--d:.35s">把模糊的业务需求听懂、拆解成明确功能，并推动上线——<span class="flow"><span class="w" style="--i:0">需求</span><span class="arr" style="--i:0">→</span><span class="w" style="--i:1">功能</span><span class="arr" style="--i:1">→</span><span class="w" style="--i:2">上线</span></span>，全程闭环。</p>
+              <p class="sub h-anim" style="--d:.45s">在空谷负责全公司的 AI 提效：深入各部门的真实业务场景，把一线提出的问题转化成能落地的系统与工作流，从模型接入、业务应用到运维保障都有实际上线的成果。</p>
+              <div class="actions h-anim" style="--d:.55s">
+                <a class="btn btn-primary" href="mailto:zyiyi2537@gmail.com">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                  zyiyi2537@gmail.com
                 </a>
-                <a href="#about" class="px-8 py-4 border-2 border-blue-400 rounded-full text-blue-400 font-semibold hover:bg-blue-400 hover:text-white transition-all duration-300">
-                    实习经历
+                <a class="btn btn-ghost" href="https://github.com/zyiyi2537-crypto" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  GitHub
                 </a>
-                <a href="#projects" class="glow-effect px-8 py-4 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full text-white font-semibold hover:shadow-lg transition-all duration-300">
-                    查看作品
-                </a>
-                <a href="#services" class="px-8 py-4 border-2 border-blue-400 rounded-full text-blue-400 font-semibold hover:bg-blue-400 hover:text-white transition-all duration-300">
-                    我的服务
-                </a>
+              </div>
             </div>
-        </div>
-    </section>
-
-
-    <section id="projects" class="section">
-        <div class="container mx-auto px-4">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-4xl font-bold mb-16 fade-in">作品集</h2>
-                <p class="text-xl text-gray-400 mb-16">这里汇集了我的代表性项目，涵盖全栈开发、AI应用与系统架构。</p>
-                
-                <div class="space-y-8">
-                    <div class="card p-8" data-aos="fade-up">
-                        <div class="flex flex-col md:flex-row">
-                            <div class="md:w-1/4 mb-6 md:mb-0">
-                                <div class="project-number">01</div>
-                                <div class="featured-label">Featured</div>
-                            </div>
-                            <div class="md:w-3/4 md:pl-8">
-                                <h3 class="text-2xl font-bold mb-4 text-white">智能AI在线考试管理系统 (Smart Exam V2.0)</h3>
-                                <p class="text-gray-300 mb-6">
-                                    利用 Django 5.0 + DRF 构建 RESTful API，通过 SimpleJWT 实现无状态身份认证与 RBAC（基于角色的访问控制）权限体系。前端基于 Vue 3 (Composition API) 配合 Pinia 进行状态管理，封装 Axios 拦截器处理全局 Token 校验与响应异常。
-                                </p>
-                                <div class="mb-4">
-                                    <h4 class="text-lg font-semibold mb-2 text-blue-400">AI智能化模块（核心亮点）</h4>
-                                    <p class="text-gray-300 mb-4">
-                                        AI自动命题，高可靠性与安全性设计。通过AI自动化阅卷功能，使主观题批改效率提升约70%，AI评分结果与人工评分高度吻合。
-                                    </p>
-                                </div>
-                                <div class="mb-4">
-                                    <h4 class="text-lg font-semibold mb-2 text-blue-400">技术领先</h4>
-                                    <p class="text-gray-300 mb-4">
-                                        率先实践 Django 5.0 异步处理特性，系统在模拟100+并发考试场景下运行平稳，核心接口响应时间低于300ms。
-                                    </p>
-                                </div>
-                                <div class="mb-4">
-                                    <h4 class="text-lg font-semibold mb-2 text-blue-400">鲁棒性</h4>
-                                    <p class="text-gray-300 mb-4">
-                                        完善的监控日志系统成功识别并拦截了多种模拟作弊手段，保障了考试过程的公平性。
-                                    </p>
-                                </div>
-                                <div class="flex flex-wrap">
-                                    <span class="skill-badge">Python</span>
-                                    <span class="skill-badge">Django 5.0</span>
-                                    <span class="skill-badge">Vue 3.4</span>
-                                    <span class="skill-badge">ViewUI Plus</span>
-                                    <span class="skill-badge">MySQL 8.4</span>
-                                    <span class="skill-badge">阿里云通义千问API</span>
-                                    <span class="skill-badge">JWT</span>
-                                    <span class="skill-badge">ECharts</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="card p-8" data-aos="fade-up" data-aos-delay="100">
-                        <div class="flex flex-col md:flex-row">
-                            <div class="md:w-1/4 mb-6 md:mb-0">
-                                <div class="project-number">02</div>
-                                <div class="featured-label">Featured</div>
-                            </div>
-                            <div class="md:w-3/4 md:pl-8">
-                                <h3 class="text-2xl font-bold mb-4 text-white">智慧生活商城系统设计与实现</h3>
-                                <p class="text-gray-300 mb-6">
-                                    本系统采用SSH架构，MySQL数据库，提供一个线上购物平台。在项目以及完成的基础之上，主要负责智慧商城项目功能的重新设计和编写。
-                                </p>
-                                <div class="flex flex-wrap">
-                                    <span class="skill-badge">JDK</span>
-                                    <span class="skill-badge">Tomcat</span>
-                                    <span class="skill-badge">Spring</span>
-                                    <span class="skill-badge">MyBatis</span>
-                                    <span class="skill-badge">MySQL 5.7</span>
-                                    <span class="skill-badge">Vue.js</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <div class="flow-panel h-anim" style="--d:.4s" aria-label="工作方式：需求到上线的三步">
+              <p class="fp-title">HOW I WORK</p>
+              <div class="flow-step">
+                <span class="dot">01</span>
+                <div>
+                  <h3>听懂需求</h3>
+                  <p>深入各部门的真实业务场景，确认业务方到底要解决什么问题。</p>
                 </div>
+              </div>
+              <div class="flow-step">
+                <span class="dot">02</span>
+                <div>
+                  <h3>拆解功能</h3>
+                  <p>把模糊诉求拆解为明确的功能方案，定清楚边界与交付标准。</p>
+                </div>
+              </div>
+              <div class="flow-step">
+                <span class="dot">03</span>
+                <div>
+                  <h3>推动上线</h3>
+                  <p>从模型接入、业务应用到运维保障，全程跟进到真正投入使用。</p>
+                </div>
+              </div>
             </div>
+          </div>
         </div>
-    </section>
-
-    <section id="copyrights" class="section">
-        <div class="container mx-auto px-4">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-4xl font-bold mb-16 fade-in">软件著作权</h2>
-                <p class="text-xl text-gray-400 mb-16">独立完成两项软件著作权</p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div class="card p-8 border-2 border-blue-400" data-aos="fade-up">
-                        <div class="mb-6">
-                            <h3 class="text-2xl font-bold mb-4 text-blue-400">图书馆智能临时公位预订系统 V1.0</h3>
-                        </div>
-                        <div class="space-y-4">
-                            <div class="flex justify-between border-b border-gray-700 pb-2">
-                                <span class="text-gray-400">权利取得方式</span>
-                                <span class="text-white font-semibold">原始取得</span>
-                            </div>
-                            <div class="flex justify-between border-b border-gray-700 pb-2">
-                                <span class="text-gray-400">权利范围</span>
-                                <span class="text-white font-semibold">全部权利</span>
-                            </div>
-                            <div class="flex justify-between border-b border-gray-700 pb-2">
-                                <span class="text-gray-400">登记号</span>
-                                <span class="text-blue-400 font-semibold">2025SR1103188</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="card p-8 border-2 border-blue-400" data-aos="fade-up" data-aos-delay="100">
-                        <div class="mb-6">
-                            <h3 class="text-2xl font-bold mb-4 text-blue-400">智能健身追踪系统 V1.0</h3>
-                        </div>
-                        <div class="space-y-4">
-                            <div class="flex justify-between border-b border-gray-700 pb-2">
-                                <span class="text-gray-400">权利取得方式</span>
-                                <span class="text-white font-semibold">原始取得</span>
-                            </div>
-                            <div class="flex justify-between border-b border-gray-700 pb-2">
-                                <span class="text-gray-400">权利范围</span>
-                                <span class="text-white font-semibold">全部权利</span>
-                            </div>
-                            <div class="flex justify-between border-b border-gray-700 pb-2">
-                                <span class="text-gray-400">登记号</span>
-                                <span class="text-blue-400 font-semibold">2025SR1100649</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="mt-12 p-6 bg-blue-900 bg-opacity-30 rounded-lg border border-blue-400">
-                    <p class="text-gray-300 text-sm text-center">
-                        根据《计算机软件保护条例》和《计算机软件著作权登记办法》的规定，经中国版权保护中心审核，对以上事项予以登记。
-                    </p>
-                </div>
+        <div class="hero-stats">
+          <div class="wrap">
+            <div class="hstat">
+              <div class="num">约 <span data-count="30">30</span><span class="unit">人</span></div>
+              <div class="lbl">同事日常使用公司内部中转站</div>
             </div>
-        </div>
-    </section>
-
-    <section id="skills" class="section">
-        <div class="container mx-auto px-4">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-4xl font-bold mb-16 fade-in">技能树</h2>
-                <p class="text-xl text-gray-400 mb-16">根据项目经验总结的核心技术能力</p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div class="card p-8" data-aos="fade-up">
-                        <h3 class="text-xl font-bold mb-6 text-blue-400">前端技术</h3>
-                        <div class="flex flex-wrap">
-                            <span class="skill-badge">Vue.js</span>
-                            <span class="skill-badge">Vue 3.4</span>
-                            <span class="skill-badge">Composition API</span>
-                            <span class="skill-badge">Pinia</span>
-                            <span class="skill-badge">ViewUI Plus</span>
-                            <span class="skill-badge">Axios</span>
-                            <span class="skill-badge">ECharts</span>
-                        </div>
-                    </div>
-                    
-                    <div class="card p-8" data-aos="fade-up" data-aos-delay="100">
-                        <h3 class="text-xl font-bold mb-6 text-blue-400">后端技术</h3>
-                        <div class="flex flex-wrap">
-                            <span class="skill-badge">Python</span>
-                            <span class="skill-badge">Django 5.0</span>
-                            <span class="skill-badge">DRF</span>
-                            <span class="skill-badge">Spring</span>
-                            <span class="skill-badge">JDK</span>
-                            <span class="skill-badge">Tomcat</span>
-                            <span class="skill-badge">MyBatis</span>
-                            <span class="skill-badge">SimpleJWT</span>
-                            <span class="skill-badge">RBAC</span>
-                        </div>
-                    </div>
-                    
-                    <div class="card p-8" data-aos="fade-up" data-aos-delay="200">
-                        <h3 class="text-xl font-bold mb-6 text-blue-400">数据库</h3>
-                        <div class="flex flex-wrap">
-                            <span class="skill-badge">MySQL 5.7</span>
-                            <span class="skill-badge">MySQL 8.4</span>
-                            <span class="skill-badge">SQL优化</span>
-                        </div>
-                    </div>
-                    
-                    <div class="card p-8" data-aos="fade-up" data-aos-delay="300">
-                        <h3 class="text-xl font-bold mb-6 text-blue-400">其他技术</h3>
-                        <div class="flex flex-wrap">
-                            <span class="skill-badge">阿里云通义千问API</span>
-                            <span class="skill-badge">RESTful API</span>
-                            <span class="skill-badge">JWT认证</span>
-                            <span class="skill-badge">Linux系统管理</span>
-                            <span class="skill-badge">C语言程序设计</span>
-                            <span class="skill-badge">计算机网络基础</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="hstat">
+              <div class="num"><span data-count="5">5</span><span class="unit">个月</span></div>
+              <div class="lbl">中转站持续稳定运行</div>
             </div>
-        </div>
-    </section>
-
-    <section id="services" class="section">
-        <div class="container mx-auto px-4">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-4xl font-bold mb-16 fade-in">我的服务</h2>
-                <p class="text-xl text-gray-400 mb-16">为您提供专业的技术解决方案</p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <div class="service-card" data-aos="fade-up">
-                        <div class="service-icon">
-                            <i class="fa fa-code"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-4 text-white">全栈开发</h3>
-                        <p class="text-gray-300">
-                            提供从前端到后端的完整开发服务，包括Web应用、API接口、数据库设计等
-                        </p>
-                    </div>
-                    
-                    <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-                        <div class="service-icon">
-                            <i class="fa fa-rocket"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-4 text-white">AI应用集成</h3>
-                        <p class="text-gray-300">
-                            集成AI大模型API，实现智能问答、内容生成、数据分析等AI功能
-                        </p>
-                    </div>
-                    
-                    <div class="service-card" data-aos="fade-up" data-aos-delay="200">
-                        <div class="service-icon">
-                            <i class="fa fa-mobile"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-4 text-white">响应式设计</h3>
-                        <p class="text-gray-300">
-                            打造适配各种设备的精美界面，确保在手机、平板、电脑上都有良好体验
-                        </p>
-                    </div>
-                    
-                    <div class="service-card" data-aos="fade-up" data-aos-delay="300">
-                        <div class="service-icon">
-                            <i class="fa fa-database"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-4 text-white">数据库优化</h3>
-                        <p class="text-gray-300">
-                            数据库设计与优化，提升查询性能，确保数据安全与完整性
-                        </p>
-                    </div>
-                    
-                    <div class="service-card" data-aos="fade-up" data-aos-delay="400">
-                        <div class="service-icon">
-                            <i class="fa fa-cogs"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-4 text-white">系统运维</h3>
-                        <p class="text-gray-300">
-                            服务器部署、监控、维护，保障系统稳定运行，快速响应问题
-                        </p>
-                    </div>
-                    
-                    <div class="service-card" data-aos="fade-up" data-aos-delay="500">
-                        <div class="service-icon">
-                            <i class="fa fa-graduation-cap"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-4 text-white">技术咨询</h3>
-                        <p class="text-gray-300">
-                            提供专业的技术方案建议，帮助您做出最佳的技术选型决策
-                        </p>
-                    </div>
-                </div>
+            <div class="hstat">
+              <div class="num"><span data-count="34">34</span><span class="unit">个</span></div>
+              <div class="lbl">SiteAtlas 受控组件库规模</div>
             </div>
-        </div>
-    </section>
-
-    <section id="about" class="section">
-        <div class="container mx-auto px-4">
-            <div class="max-w-4xl mx-auto">
-                <h2 class="text-4xl font-bold mb-12 fade-in">关于我</h2>
-                <p class="text-xl text-gray-400 mb-8">勤奋务实的全栈开发者</p>
-                <p class="text-lg text-gray-300 mb-8 text-hover">
-                    在职业发展中，我始终秉持勤奋务实的工作态度。我相信高效执行是基础，因此我会优先专注于手头任务的落实，注重细节并追求高质量的交付。例如，在项目中，我主动承担了前期资料整理与分析的基础工作，通过系统化的梳理，为项目决策提供了清晰的数据支持，确保了项目的顺利启动。
-                </p>
-                <p class="text-lg text-gray-300 mb-8 text-hover">
-                    我非常重视工作的透明度和团队协作。我会定期、主动地进行工作汇报，不仅说明进展，也会坦诚沟通遇到的挑战与所需支持，确保信息同步，推动问题高效解决。同时，我以积极开放的心态面对新任务和新领域，将每一次新的指派都视为宝贵的学习和成长机会。
-                </p>
-                
-                <div class="card p-8 mt-12">
-                    <h3 class="text-xl font-bold mb-6 text-blue-400">荣誉成就</h3>
-                    <div class="space-y-6">
-                        <div class="border-l-2 border-blue-400 pl-4">
-                            <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-2">
-                                <div>
-                                    <p class="text-lg font-semibold text-white">优秀班干部</p>
-                                    <p class="text-gray-400">2024 - 2025学年</p>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 text-sm">
-                                主动承担班级事务，策划并执行5+次主题团日与志愿活动，带动90%同学参与。
-                            </p>
-                        </div>
-                        
-                        <div class="border-l-2 border-blue-400 pl-4">
-                            <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-2">
-                                <div>
-                                    <p class="text-lg font-semibold text-white">"房屋普查"社会实践先进个人</p>
-                                    <p class="text-gray-400">2022年6月</p>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 text-sm">
-                                作为返乡大学生志愿者，连续15天完成3个自然村、420户房屋信息采集与录入，数据一次性验收合格率100%，获街道团委书面表扬。
-                            </p>
-                        </div>
-                        
-                        <div class="border-l-2 border-blue-400 pl-4">
-                            <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-2">
-                                <div>
-                                    <p class="text-lg font-semibold text-white">班级"金牌组织者"称号</p>
-                                    <p class="text-gray-400">2024 - 2025</p>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 text-sm">
-                                由辅导员及全班同学匿名投票产生，综合活动策划、任务催办、同学满意度三项第一，被同学私下誉为"最靠谱的组织委员"。
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="card p-8 mt-12">
-                    <h3 class="text-xl font-bold mb-6 text-blue-400">实习经历</h3>
-                    <div class="space-y-6">
-                        <div class="border-l-2 border-blue-400 pl-4">
-                            <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-2">
-                                <div>
-                                    <p class="text-lg font-semibold text-white">苏州驰越健康管理有限公司</p>
-                                    <p class="text-gray-400">用户端维护（实习）</p>
-                                </div>
-                                <div class="text-right">
-                                    <p class="text-blue-400 font-semibold">2025.07 - 2025.09</p>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 text-sm">
-                                主动监控用户反馈渠道收集、分类并初步分析100+条用户反馈，精准溯源20+个产品功能或体验问题，为产品迭代提供数据支持。参与2次App版本更新前的UAT（用户验收测试）流程，执行测试用例，提交15+个有效Bug。
-                            </p>
-                        </div>
-                        
-                        <div class="border-l-2 border-blue-400 pl-4">
-                            <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-2">
-                                <div>
-                                    <p class="text-lg font-semibold text-white">苏州元澄科技有限公司</p>
-                                    <p class="text-gray-400">运维工程师（实习）</p>
-                                </div>
-                                <div class="text-right">
-                                    <p class="text-blue-400 font-semibold">2024.05 - 2024.07</p>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 text-sm">
-                                负责对公司内部业务服务器进行日常监控与健康检查，累计提交30+份巡检报告，协助工程师提前发现潜在风险，保障系统稳定运行。参与运维知识库的建立与更新，将常见问题解决方案标准化，整理并撰写了10余份技术文档，降低了团队重复性咨询的时间成本。
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="card p-8 mt-12">
-                    <h3 class="text-xl font-bold mb-6 text-blue-400">教育背景</h3>
-                    <div class="flex flex-col md:flex-row md:items-center md:justify-between">
-                        <div>
-                            <p class="text-lg font-semibold text-white">南通理工学院</p>
-                            <p class="text-gray-400">软件工程 · 本科</p>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-blue-400 font-semibold">2022 - 2026</p>
-                            <p class="text-gray-400">GPA: 2.98 · 专业排名前 15%</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="hstat">
+              <div class="num">约 <span data-count="70">70</span><span class="unit">%</span></div>
+              <div class="lbl">Smart Exam 批改效率提升</div>
             </div>
+          </div>
         </div>
-    </section>
+      </div>
 
-    <footer class="py-12 border-t border-gray-700">
-        <div class="container mx-auto px-4">
-            <div class="max-w-6xl mx-auto text-center">
-                <p class="text-gray-400">© 2026 应宇. 保留所有权利.</p>
-            </div>
+      <!-- 关键词跑马灯 -->
+      <div class="marquee" aria-hidden="true">
+        <div class="mq-track">
+          <div class="mq-group"><span>需求转化</span><span>FDE</span><span>GEO 优化</span><span>Agent 编排</span><span>RAG 混合检索</span><span>全流程交付</span><span>LLM 网关</span><span>运维告警</span><span>AI 代码生成</span></div>
+          <div class="mq-group"><span>需求转化</span><span>FDE</span><span>GEO 优化</span><span>Agent 编排</span><span>RAG 混合检索</span><span>全流程交付</span><span>LLM 网关</span><span>运维告警</span><span>AI 代码生成</span></div>
         </div>
+      </div>
+
+      <!-- 核心优势 -->
+      <section id="strengths">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div class="rule"></div>
+            <h2>核心优势</h2>
+            <p>三件最能代表我的事</p>
+          </div>
+          <div class="strengths">
+            <article class="strength lead reveal">
+              <span class="no">01</span>
+              <h3>需求转化与落地</h3>
+              <p>准确理解业务方的真实诉求，把模糊需求拆解为明确的功能方案，并推动落地实施——这是我最核心的能力。</p>
+            </article>
+            <article class="strength reveal" style="--d:.1s">
+              <span class="no">02</span>
+              <h3>全流程交付</h3>
+              <p>走完需求、设计切图、开发、运维全部环节，熟悉交付链路的每一环，能独立对接完整流程。</p>
+            </article>
+            <article class="strength reveal" style="--d:.2s">
+              <span class="no">03</span>
+              <h3>技术覆盖完整</h3>
+              <p>LLM 接入与网关、Agent 应用、GEO 系统、运维告警平台，均有实际上线并在持续使用的成果。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 在职成果 -->
+      <section id="work">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div class="rule"></div>
+            <h2>在职成果</h2>
+            <p>苏州空谷网络科技有限公司 · 2026.03 至今</p>
+          </div>
+          <div class="work-grid">
+            <article class="work reveal">
+              <span class="bignum" aria-hidden="true">01</span>
+              <span class="idx">WORK / 01</span>
+              <h3>公司内部大模型中转站</h3>
+              <p>从 0 到 1 搭建公司自有的大模型中转站：对接多个上游供应商、统一内部接入，并定制开发 KGU 专属分支功能。<span class="stat">约 <span data-count="30">30</span> 名同事日常使用，持续稳定运行 <span data-count="5">5</span> 个月</span>，由本人负责维护与迭代。</p>
+              <div class="tags"><span class="tag">LLM 网关</span><span class="tag">多上游对接</span><span class="tag">定制分支</span></div>
+            </article>
+            <article class="work reveal" style="--d:.1s">
+              <span class="bignum" aria-hidden="true">02</span>
+              <span class="idx">WORK / 02</span>
+              <h3>TraceSpider GEO 模块</h3>
+              <p>主导公司 SEO/GEO 增长引擎 <span class="stat">TraceSpider</span> 中 GEO 模块的设计与开发，模块源码独立编写，由同事整合进平台。同时落地 AI 文章生成与客户 GEO 优化工作流，服务运营部的客户交付。</p>
+              <div class="tags"><span class="tag">GEO</span><span class="tag">AI 文章生成</span><span class="tag">模块主导开发</span></div>
+            </article>
+            <article class="work reveal" style="--d:.15s">
+              <span class="bignum" aria-hidden="true">03</span>
+              <span class="idx">WORK / 03</span>
+              <h3>官网「客户需求 → 代码生成」</h3>
+              <p>与同事共同推动公司官网的「客户需求 → 代码生成」功能落地：将客户提交的需求自动转化为可交付的代码与页面，缩短项目交付的启动环节。</p>
+              <div class="tags"><span class="tag">AI 代码生成</span><span class="tag">交付提效</span></div>
+            </article>
+            <article class="work reveal" style="--d:.25s">
+              <span class="bignum" aria-hidden="true">04</span>
+              <span class="idx">WORK / 04</span>
+              <h3>运维告警收纳平台</h3>
+              <p>自研运维告警平台，统一汇聚阿里云、AWS 等多台服务器的故障告警并整理推送；域名到期、SSL 证书到期等预警自动发送到企业微信群，保障线上服务稳定。</p>
+              <div class="tags"><span class="tag">多云告警</span><span class="tag">企业微信推送</span><span class="tag">到期预警</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SiteAtlas：深色专区 -->
+      <section id="siteatlas" class="atlas-band">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div class="rule"></div>
+            <h2>个人项目</h2>
+            <p>业余时间独立设计与开发，与公司项目无关</p>
+          </div>
+          <div class="atlas-head reveal">
+            <span class="badge">个人业余项目</span>
+            <h3>SiteAtlas <span class="en">证据驱动的 AI 网站交付平台</span></h3>
+            <p>面向中小企业的 AI 建站交付系统：从客户资料、内容证据到生成、上线与后续运营，整条链路都要求有据可查——AI 只能引用真实材料，不许编造。</p>
+          </div>
+          <ul class="atlas-points">
+            <li class="reveal"><b>三库合一</b><span>将网站交付核心、代码检索、GEO 监测三套代码库整合为一个统一产品。</span></li>
+            <li class="reveal" style="--d:.08s"><b>证据层与内容溯源</b><span>生成内容必须绑定来源证据，杜绝 AI 编造信息。</span></li>
+            <li class="reveal"><b>混合检索</b><span>向量检索 + 全文检索结合，并以 MCP 工具契约对外提供能力。</span></li>
+            <li class="reveal" style="--d:.08s"><b>受控组件生成</b><span>内置 <span data-count="34">34</span> 个经审查、登记许可证的开源 UI 组件，页面生成只能绑定库内组件，不自由发挥。</span></li>
+            <li class="reveal"><b>GEO 数据与内容</b><span>GEO 数据本地镜像，支持多平台文章生成。</span></li>
+            <li class="reveal" style="--d:.08s"><b>站点自带运营 Agent</b><span>每个交付的客户站自带后台 Agent 运营层，只产出草稿，客户确认后才上线。</span></li>
+            <li class="reveal"><b>工程质量</b><span>完整的自动化测试与 CI 流水线，保障每次迭代可验证。</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 早期项目 -->
+      <section id="early">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div class="rule"></div>
+            <h2>早期项目</h2>
+            <p>在校期间的完整作品</p>
+          </div>
+          <div class="early">
+            <article class="early-card reveal">
+              <h3>Smart Exam V2.0 · 智能 AI 在线考试管理系统</h3>
+              <p>基于 Django + Vue 3 + 通义千问构建：AI 自动命题、主观题自动阅卷，<span class="stat">批改效率提升约 <span data-count="70">70</span>%</span>，覆盖组卷、考试、阅卷、成绩分析完整流程。</p>
+              <div class="tags" style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+                <span class="tag">Django</span><span class="tag">Vue 3</span><span class="tag">通义千问</span>
+              </div>
+            </article>
+            <article class="early-card plain reveal" style="--d:.1s">
+              <h3>智慧生活商城系统</h3>
+              <p>基于 Spring + MyBatis + Vue 的线上购物平台，涵盖商品、订单与支付等核心模块。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 专业技能 -->
+      <section id="skills">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div class="rule"></div>
+            <h2>专业技能</h2>
+          </div>
+          <div class="skill-groups">
+            <div class="skill-group reveal">
+              <h3>AI 应用</h3>
+              <div class="cloud">
+                <span class="pill core">LLM 应用开发</span>
+                <span class="pill core">Agent 编排 · Pi Agent Core / MCP</span>
+                <span class="pill">Prompt 工程</span>
+                <span class="pill">RAG 混合检索</span>
+                <span class="pill">多模型接入与评测</span>
+              </div>
+            </div>
+            <div class="skill-group reveal">
+              <h3>开发</h3>
+              <div class="cloud">
+                <span class="pill core">Python · Django / DRF</span>
+                <span class="pill">JavaScript / Node.js</span>
+                <span class="pill">Vue 3</span>
+                <span class="pill">RESTful API</span>
+                <span class="pill">JWT / RBAC</span>
+              </div>
+            </div>
+            <div class="skill-group reveal">
+              <h3>工程</h3>
+              <div class="cloud">
+                <span class="pill">Git</span>
+                <span class="pill">GitHub Actions</span>
+                <span class="pill">Docker</span>
+                <span class="pill">Linux</span>
+                <span class="pill">MySQL</span>
+                <span class="pill">SQLite</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 教育与著作权 -->
+      <section id="edu">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div class="rule"></div>
+            <h2>教育与著作权</h2>
+          </div>
+          <div class="edu">
+            <article class="edu-card reveal">
+              <h3>南通理工学院</h3>
+              <p>软件工程 · 本科 · 2022 – 2026</p>
+            </article>
+            <article class="edu-card reveal" style="--d:.1s">
+              <h3>软件著作权 · 2 项</h3>
+              <ul>
+                <li>《图书馆智能临时公位预订系统 V1.0》<br /><span class="reg">登记号 2025SR1103188</span></li>
+                <li>《智能健身追踪系统 V1.0》<br /><span class="reg">登记号 2025SR1100649</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="f-name">应宇</p>
+        <p>AI 工程师 · FDE —— 把需求听懂，把功能落地。</p>
+        <div class="f-links">
+          <a href="mailto:zyiyi2537@gmail.com">邮箱 · zyiyi2537@gmail.com</a>
+          <a href="https://github.com/zyiyi2537-crypto" target="_blank" rel="noopener">GitHub · zyiyi2537-crypto</a>
+        </div>
+        <p class="copy">© 2026 应宇</p>
+      </div>
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            AOS.init({
-                duration: 800,
-                easing: 'ease-in-out',
-                once: true
+      (function () {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* 导航滚动阴影 */
+        var nav = document.getElementById('topnav');
+        function onScroll() {
+          if (nav) nav.classList.toggle('scrolled', window.scrollY > 8);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        var hasIO = 'IntersectionObserver' in window;
+
+        /* 滚动渐入：只给当前视口下方的元素加 .pre（初始隐藏态），
+           已在视口内的元素不加、直接可见；无 IO 或减动效时完全跳过。
+           另设 4 秒兜底，任何情况下都强制恢复可见。 */
+        var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+        if (hasIO && !reduced && revealEls.length) {
+          var vh = window.innerHeight || 800;
+          revealEls.forEach(function (el) {
+            if (el.getBoundingClientRect().top > vh * 0.92) el.classList.add('pre');
+          });
+          var ro = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add('inview');
+                ro.unobserve(e.target);
+              }
             });
-            
-            const scrollProgress = document.getElementById('scrollProgress');
-            window.addEventListener('scroll', () => {
-                const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-                const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                const progress = (scrollTop / scrollHeight) * 100;
-                scrollProgress.style.width = progress + '%';
+          }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+          revealEls.forEach(function (el) { if (el.classList.contains('pre')) ro.observe(el); });
+          setTimeout(function () {
+            revealEls.forEach(function (el) { el.classList.remove('pre'); });
+            ro.disconnect();
+          }, 4000);
+        }
+
+        /* 数字滚动计数：HTML 里写的是最终值，JS 只在进入视口时做 0→目标 的补间；
+           JS 不可用 / 减动效时直接显示最终值。 */
+        var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+        function runCount(el) {
+          var target = parseInt(el.getAttribute('data-count'), 10);
+          if (isNaN(target)) return;
+          var dur = 1300, start = null;
+          function step(ts) {
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / dur, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (p < 1) requestAnimationFrame(step);
+            else el.textContent = String(target);
+          }
+          requestAnimationFrame(step);
+        }
+        if (hasIO && !reduced && counters.length) {
+          var co = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                runCount(e.target);
+                co.unobserve(e.target);
+              }
             });
-            
-            const scrollDots = document.querySelectorAll('.scroll-dot');
-            const sections = document.querySelectorAll('section');
-            
-            window.addEventListener('scroll', () => {
-                let current = '';
-                sections.forEach(section => {
-                    const sectionTop = section.offsetTop;
-                    const sectionHeight = section.clientHeight;
-                    if (window.pageYOffset >= (sectionTop - sectionHeight / 3)) {
-                        current = section.getAttribute('id');
-                    }
-                });
-                
-                scrollDots.forEach(dot => {
-                    dot.classList.remove('active');
-                    if (dot.getAttribute('data-section') === current) {
-                        dot.classList.add('active');
-                    }
-                });
-            });
-            
-            scrollDots.forEach(dot => {
-                dot.addEventListener('click', () => {
-                    const sectionId = dot.getAttribute('data-section');
-                    const section = document.getElementById(sectionId);
-                    if (section) {
-                        window.scrollTo({
-                            top: section.offsetTop - 80,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-            
-            const cursorFollower = document.getElementById('cursorFollower');
-            let mouseX = 0, mouseY = 0;
-            let cursorX = 0, cursorY = 0;
-            
-            document.addEventListener('mousemove', (e) => {
-                mouseX = e.clientX;
-                mouseY = e.clientY;
-            });
-            
-            function animateCursor() {
-                const dx = mouseX - cursorX;
-                const dy = mouseY - cursorY;
-                
-                cursorX += dx * 0.1;
-                cursorY += dy * 0.1;
-                
-                cursorFollower.style.transform = `translate(${cursorX - 10}px, ${cursorY - 10}px)`;
-                
-                requestAnimationFrame(animateCursor);
-            }
-            
-            animateCursor();
-            
-            const menuToggle = document.getElementById('menu-toggle');
-            const mobileMenu = document.getElementById('mobile-menu');
-            
-            menuToggle.addEventListener('click', function() {
-                mobileMenu.classList.toggle('hidden');
-            });
-            
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href');
-                    const targetElement = document.querySelector(targetId);
-                    
-                    if (targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 80,
-                            behavior: 'smooth'
-                        });
-                        
-                        if (!mobileMenu.classList.contains('hidden')) {
-                            mobileMenu.classList.add('hidden');
-                        }
-                    }
-                });
-            });
-            
-            function createParticles() {
-                const container = document.getElementById('particles-container');
-                const particleCount = 80;
-                
-                for (let i = 0; i < particleCount; i++) {
-                    const particle = document.createElement('div');
-                    const particleType = Math.random();
-                    
-                    if (particleType < 0.3) {
-                        particle.className = 'particle glow';
-                        const size = Math.random() * 8 + 4;
-                        particle.style.width = size + 'px';
-                        particle.style.height = size + 'px';
-                        particle.style.left = Math.random() * 100 + '%';
-                        particle.style.top = Math.random() * 100 + '%';
-                        particle.style.animationDelay = Math.random() * 10 + 's';
-                        particle.style.animationDuration = (Math.random() * 8 + 12) + 's';
-                    } else if (particleType < 0.6) {
-                        particle.className = 'particle star';
-                        const size = Math.random() * 3 + 1;
-                        particle.style.width = size + 'px';
-                        particle.style.height = size + 'px';
-                        particle.style.left = Math.random() * 100 + '%';
-                        particle.style.top = Math.random() * 100 + '%';
-                        particle.style.animationDelay = Math.random() * 15 + 's';
-                        particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
-                    } else if (particleType < 0.8) {
-                        particle.className = 'particle pulse';
-                        const size = Math.random() * 6 + 2;
-                        particle.style.width = size + 'px';
-                        particle.style.height = size + 'px';
-                        particle.style.left = Math.random() * 100 + '%';
-                        particle.style.top = Math.random() * 100 + '%';
-                        particle.style.animationDelay = Math.random() * 8 + 's';
-                        particle.style.animationDuration = (Math.random() * 6 + 10) + 's';
-                    } else {
-                        particle.className = 'particle';
-                        const size = Math.random() * 5 + 2;
-                        particle.style.width = size + 'px';
-                        particle.style.height = size + 'px';
-                        particle.style.left = Math.random() * 100 + '%';
-                        particle.style.top = Math.random() * 100 + '%';
-                        particle.style.animationDelay = Math.random() * 15 + 's';
-                        particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
-                    }
-                    
-                    container.appendChild(particle);
-                }
-            }
-            
-            createParticles();
-            
-            function addParallaxEffect() {
-                const heroContent = document.querySelector('.hero-content');
-                
-                window.addEventListener('mousemove', (e) => {
-                    const x = (window.innerWidth - e.pageX * 2) / 100;
-                    const y = (window.innerHeight - e.pageY * 2) / 100;
-                    
-                    heroContent.style.transform = `translateX(${x}px) translateY(${y}px)`;
-                });
-            }
-            
-            addParallaxEffect();
+          }, { threshold: 0.4 });
+          counters.forEach(function (el) { co.observe(el); });
+        }
+
+        /* 滚动侦测：当前板块对应的导航链接高亮 */
+        var spyLinks = {};
+        Array.prototype.forEach.call(document.querySelectorAll('nav.links a[data-spy]'), function (a) {
+          spyLinks[a.getAttribute('data-spy')] = a;
         });
+        if (hasIO) {
+          var so = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                Object.keys(spyLinks).forEach(function (k) { spyLinks[k].classList.remove('active'); });
+                var link = spyLinks[e.target.id];
+                if (link) link.classList.add('active');
+              }
+            });
+          }, { rootMargin: '-38% 0px -55% 0px' });
+          ['strengths', 'work', 'siteatlas', 'early', 'skills', 'edu'].forEach(function (id) {
+            var s = document.getElementById(id);
+            if (s) so.observe(s);
+          });
+        }
+      })();
     </script>
-</body>
+  </body>
 </html>
